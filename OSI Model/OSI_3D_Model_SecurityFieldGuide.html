@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #8a5a00 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSI Model in 3D — Microsoft Security Field Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head><body>
+<header class="hd"><div class="badge">Microsoft Sentinel · Defender XDR · Entra ID</div><h1>Seven layers, seven places an attack can live</h1>
+<p class="sub">Drag the stack to rotate it. Click a layer to see its attacks, the Microsoft controls that cover it, the Sentinel and Defender tables that prove what happened, and KQL to hunt with.</p></header>
+<style>
+:root{--page-bg:#ffffff;--page-panel:#ffffff;--page-panel2:#f3f7fd;--page-line:#dbe4f1;--page-ink:#0b1f4d;--page-mute:#5a6b8c;--page-amber:#2563eb;--page-amber-d:#1e3a8a;--page-red:#be185d;--grad:linear-gradient(120deg,#14b8a6 0%,#3b82f6 50%,#a855f7 100%);
+--page-sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--page-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--page-bg);color:var(--page-ink);font-family:var(--page-sans);font-size:15px;line-height:1.5}
+body{padding:28px clamp(14px,3vw,40px) 60px;max-width:1280px;margin:0 auto;overflow-x:hidden}
+h1{font-size:clamp(26px,4vw,44px);line-height:1.08;margin:0 0 10px;font-weight:700;letter-spacing:-.02em;max-width:900px}
+h2{font-size:clamp(20px,2.4vw,28px);margin:0 0 6px;line-height:1.15;letter-spacing:-.01em}
+h3{font-size:15px;margin:18px 0 8px;color:var(--page-ink)}
+.sub{color:var(--page-mute);margin:0 0 22px;max-width:720px}
+.mono{font-family:var(--page-mono)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media (max-width:960px){.main{grid-template-columns:minmax(0,1fr)}}
+.left{position:sticky;top:12px;min-width:0}
+@media (max-width:960px){.left{position:static}}
+.stage{position:relative;height:520px;border:1px solid var(--page-line);background:radial-gradient(ellipse at 50% 70%,#f4f8ff 0%,var(--page-bg) 70%);overflow:hidden;cursor:grab;touch-action:none;user-select:none;border-radius:4px}
+.stage:active{cursor:grabbing}
+.persp{position:absolute;left:50%;top:66%;perspective:1400px;width:0;height:0}
+.scene{position:absolute;transform-style:preserve-3d;transition:transform .08s linear}
+.slab{position:absolute;left:0;top:0;transform-style:preserve-3d;transition:transform .35s ease-out;cursor:pointer}
+.face{position:absolute;backface-visibility:visible}
+.top{left:0;top:0;background:#ffffff;border:1px solid #c7d6ee;display:flex;flex-direction:column;justify-content:center;padding:0 16px;gap:2px}
+.top .tn{font-family:var(--page-mono);font-size:13px;color:var(--page-mute)}
+.top .tt{font-size:20px;font-weight:600;color:var(--page-ink);line-height:1.1}
+.top .tp{font-family:var(--page-mono);font-size:11px;color:var(--page-mute)}
+.sd1{background:#b9cbe8}.sd2{background:#9fb5dc}
+.slab:hover .top{background:#eef4ff}
+.slab.sel .top{background:var(--page-amber);border-color:#93b4f5}
+.slab.sel .top .tn,.slab.sel .top .tt,.slab.sel .top .tp{color:#ffffff}
+.slab.sel .sd1{background:var(--page-amber-d)}.slab.sel .sd2{background:#172554}
+.slab.flow .top{outline:3px solid var(--page-amber);outline-offset:-3px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font-family:var(--page-sans);font-size:13px;background:var(--page-panel2);color:var(--page-ink);border:1px solid var(--page-line);padding:7px 12px;border-radius:3px;cursor:pointer;transition:border-color .15s,background .15s}
+button:hover{border-color:var(--page-amber)}
+button.on{background:var(--page-amber);color:#ffffff;border-color:var(--page-amber);font-weight:600}
+.rail{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.rail button{font-family:var(--page-mono);min-width:44px}
+.hint{font-size:12px;color:var(--page-mute);margin-top:8px}
+.panel{background:var(--page-panel);border:1px solid var(--page-line);border-radius:4px;padding:22px;min-width:0}
+.lnum{font-family:var(--page-mono);color:var(--page-amber);font-size:13px}
+.job{font-size:17px;margin:2px 0 12px;color:var(--page-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--page-mono);font-size:12px;border:1px solid var(--page-line);padding:3px 8px;border-radius:3px;color:#1e3a6e;background:var(--page-panel2)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin:10px 0 4px}
+.kv dt{color:var(--page-mute)}.kv dd{margin:0;font-family:var(--page-mono)}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--page-line);margin:16px 0 14px;overflow-x:auto}
+.tabs button{border:0;border-bottom:2px solid transparent;background:none;border-radius:0;padding:8px 12px;color:var(--page-mute);white-space:nowrap}
+.tabs button.on{color:var(--page-ink);border-bottom-color:var(--page-amber);font-weight:600;background:none}
+.atk{border-left:2px solid var(--page-red);padding:4px 0 4px 12px;margin:0 0 14px}
+.atk b{display:block;font-size:15px}
+.atk .how{color:#2a3f66;font-size:14px}
+.atk .ex{font-size:13px;color:var(--page-mute);margin-top:2px}
+.atk .ex span{color:var(--page-ink)}
+.mitre{font-family:var(--page-mono);font-size:11px;color:var(--page-red);margin-left:6px;font-weight:500}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--page-mute);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--page-line);white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid #e6edf7;vertical-align:top}
+td.p{font-family:var(--page-mono);color:var(--page-amber);white-space:nowrap}
+td.pr{font-family:var(--page-mono);color:var(--page-mute);white-space:nowrap}
+tr.hot td.p::after{content:" ●";color:var(--page-red);font-size:10px}
+ul.plain{margin:0;padding-left:18px}ul.plain li{margin:3px 0}
+.tip{margin-top:16px;border:1px solid var(--page-amber-d);background:#f3f7ff;padding:12px 14px;border-radius:3px;font-size:14px}
+.tip strong{color:var(--page-amber);display:block;font-size:12px;font-family:var(--page-mono);margin-bottom:2px}
+section.blk{margin-top:44px;border-top:1px solid var(--page-line);padding-top:26px}
+.lead{color:var(--page-mute);max-width:760px;margin:0 0 16px}
+.enc{background:var(--page-panel);border:1px solid var(--page-line);padding:18px;border-radius:4px}
+.encbar{display:flex;flex-wrap:wrap;gap:3px;min-height:46px;align-items:stretch;margin:12px 0}
+.seg{font-family:var(--page-mono);font-size:12px;padding:8px 10px;border-radius:2px;display:flex;align-items:center}
+.seg.d{background:#e6eefb;color:var(--page-ink)}.seg.h{background:var(--page-amber);color:#ffffff;font-weight:600}.seg.t{background:var(--page-amber-d);color:#ffffff}
+.bits{font-family:var(--page-mono);font-size:12px;color:var(--page-amber);word-break:break-all;min-height:18px}
+.enclog{font-family:var(--page-mono);font-size:12.5px;color:var(--page-mute);min-height:20px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px;font-size:13px}
+.map div{padding:9px 10px;background:var(--page-panel2);border:1px solid var(--page-line)}
+.map .tcp{background:#f3f7ff;border-color:var(--page-amber-d);display:flex;align-items:center;font-weight:600}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px}
+.col{display:flex;flex-direction:column;gap:3px}
+.col div{padding:9px 10px;background:var(--page-panel2);border:1px solid var(--page-line);font-size:13px}
+.col .tcp{background:#f3f7ff;border-color:var(--page-amber-d);font-weight:600;display:flex;align-items:center}
+.flt{width:100%;max-width:340px;background:var(--page-panel2);border:1px solid var(--page-line);color:var(--page-ink);padding:8px 10px;font-family:var(--page-mono);font-size:13px;border-radius:3px;margin-bottom:10px}
+.quiz{display:grid;gap:10px}
+.qi{background:var(--page-panel);border:1px solid var(--page-line);padding:12px 14px;border-radius:3px}
+.qi .q{font-size:14px;margin-bottom:8px}
+.qi .opts{display:flex;gap:5px;flex-wrap:wrap}
+.qi .opts button{font-family:var(--page-mono);padding:5px 10px}
+.qi .opts button.right{background:var(--page-amber);color:#ffffff;border-color:var(--page-amber)}
+.qi .opts button.wrong{border-color:var(--page-red);color:var(--page-red)}
+.qi .why{font-size:13px;color:var(--page-mute);margin-top:6px;min-height:0}
+.score{font-family:var(--page-mono);color:var(--page-amber);margin-bottom:10px}
+.walk{counter-reset:w;list-style:none;padding:0;margin:0}
+.walk li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #e6edf7;font-size:14px}
+.walk li span{font-family:var(--page-mono);color:var(--page-amber)}
+.foot{margin-top:40px;font-size:12.5px;color:var(--page-mute)}
+.foot a{color:var(--page-amber)}
+@media (max-width:520px){.stage{height:440px}.persp{transform:scale(.78)}}
+@media (prefers-reduced-motion:reduce){.slab,.scene{transition:none}}
+
+/* White + dark blue + colour gradient (teal -> blue -> violet). Red-violet kept for threats only. */
+h1{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hd::after{content:"";display:block;height:4px;width:140px;border-radius:4px;background:var(--grad);margin:4px 0 22px}
+h2,h3{color:var(--page-ink)}
+.stage{background:radial-gradient(ellipse at 50% 70%,#eef4ff 0%,#ffffff 72%);border-radius:12px;box-shadow:0 4px 18px rgba(11,31,77,.07)}
+.top .tn,.top .tp{color:#5a6b8c}.top .tt{color:#0b1f4d}
+.slab.sel .top{background:var(--grad);border-color:transparent}
+.slab.sel .top .tn,.slab.sel .top .tt,.slab.sel .top .tp{color:#fff}
+.slab.flow .top{outline-color:#3b82f6}
+button{border-radius:8px;background:#fff}
+button:hover{border-color:#3b82f6}
+button.on,.qi .opts button.right{background:var(--grad);color:#fff;border-color:transparent}
+.tabs button.on{color:#0b1f4d;border-bottom:2px solid transparent;border-image:var(--grad) 1}
+.lnum{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;display:inline-block}
+section.blk{border-top:0;position:relative}
+section.blk::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.55;border-radius:2px}
+.panel,.enc,.qi{border-radius:12px;box-shadow:0 2px 10px rgba(11,31,77,.06)}
+.chip{border-radius:999px}
+.tip{position:relative;padding-left:18px;background:#f6f9ff;border:1px solid #dbe4f1;border-radius:8px;overflow:hidden}
+.tip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+.tip strong{color:#1e3a8a}
+.seg{border-radius:6px}.seg.h{background:var(--grad);color:#fff}.seg.t{background:#1e3a8a;color:#fff}.seg.d{background:#e6eefb;color:#0b1f4d}
+td.p,.walk li span,.bits,.score,.foot a{color:#1d4ed8}
+.map .tcp,.col .tcp{background:#f3f7ff;border-color:#bcd0f3}
+.flt{border-radius:8px}.flt:focus{outline:2px solid #3b82f6;outline-offset:1px}
+.qi .opts button.wrong{background:#fdf2f8}
+
+/* Microsoft additions */
+.badge{display:inline-block;font-family:var(--page-mono);font-size:12px;font-weight:600;color:#1e3a8a;background:rgba(255,255,255,.8);border:1px solid #c7d6ee;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.kq{margin:0 0 16px}
+.kqh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.kqh b{font-size:14px}
+.cp{font-size:12px;padding:4px 10px}
+pre.kql{margin:0;background:rgba(243,247,255,.95);border:1px solid #dbe4f1;border-left:4px solid #3b82f6;border-radius:8px;padding:12px 14px;font-family:var(--page-mono);font-size:12.5px;line-height:1.55;color:#0b1f4d;overflow-x:auto;white-space:pre}
+.walk li div{min-width:0}
+.walk .ms,.ms2{display:block;font-style:normal;font-family:var(--page-mono);font-size:12px;color:#1d4ed8;margin-top:3px}
+td.ms2{display:table-cell;white-space:normal}
+
+/* Soft aurora background that echoes the teal -> blue -> violet gradient */
+html{background:
+ radial-gradient(1200px 780px at 0% 0%,#a7ece0 0%,rgba(167,236,224,0) 62%),
+ radial-gradient(1100px 720px at 100% 6%,#d6c2fb 0%,rgba(214,194,251,0) 60%),
+ radial-gradient(1000px 700px at 85% 70%,#c9b8f7 0%,rgba(201,184,247,0) 58%),
+ radial-gradient(1400px 860px at 30% 100%,#b8cffd 0%,rgba(184,207,253,0) 64%),
+ linear-gradient(135deg,#e4f6f3 0%,#e6edfd 50%,#efe7fc 100%);background-attachment:fixed;min-height:100%}
+body{background:transparent}
+.panel,.enc,.qi{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:rgba(255,255,255,.95);box-shadow:0 6px 24px rgba(59,80,160,.10)}
+.stage{background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.92) 0%,rgba(236,242,255,.55) 75%);border-color:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(59,80,160,.12)}
+button{background:rgba(255,255,255,.8)}
+.chip,.map div,.col div{background:rgba(255,255,255,.65)}
+.map .tcp,.col .tcp{background:rgba(235,242,255,.85)}
+.flt{background:rgba(255,255,255,.85)}
+.tip{background:rgba(255,255,255,.7)}
+.seg.d{background:rgba(255,255,255,.85)}
+td{border-bottom-color:rgba(11,31,77,.08)}
+</style>
+
+<div class="main">
+ <div class="left">
+  <div class="stage" id="stage"><div class="persp" id="persp"><div class="scene" id="scene"></div></div></div>
+  <div class="ctrl">
+   <button id="bExplode">Explode layers</button>
+   <button id="bSend">Send a packet down the stack</button>
+   <button id="bReset">Reset view</button>
+  </div>
+  <div class="rail" id="rail"></div>
+  <div class="hint">Mnemonic, 7→1: <span class="mono">All People Seem To Need Data Processing</span> · 1→7: <span class="mono">Please Do Not Throw Sausage Pizza Away</span></div>
+ </div>
+ <div class="panel" id="panel"></div>
+</div>
+
+<section class="blk">
+ <h2>Encapsulation: each layer wraps the one above it</h2>
+ <p class="lead">Sending adds headers going down (7→1). Receiving strips them going up (1→7). Every header is a field you can pivot on in an investigation.</p>
+ <div class="enc">
+  <div class="enclog" id="encLog">Press “Send a packet down the stack” to watch an HTTPS request get wrapped.</div>
+  <div class="encbar" id="encBar"></div>
+  <div class="bits" id="encBits"></div>
+ </div>
+</section>
+
+<section class="blk">
+ <h2>Your Microsoft stack, layer by layer</h2>
+ <p class="lead">What protects each layer, and the table you query in Sentinel or Defender advanced hunting when something happens.</p>
+ <div class="tbl-wrap"><table><thead><tr><th>Layer</th><th>Microsoft controls</th><th>Where the evidence lands</th></tr></thead><tbody><tr><td class="p">L7</td><td>Azure WAF, Defender for Office 365, Defender for Cloud Apps</td><td class="pr ms2">EmailEvents, UrlClickEvents, AzureDiagnostics (WAF), W3CIISLog</td></tr><tr><td class="p">L6</td><td>Azure Firewall Premium (TLS inspection, IDPS), network protection, ASR rules</td><td class="pr ms2">DeviceProcessEvents, AZFWIdpsSignature</td></tr><tr><td class="p">L5</td><td>Entra ID Protection, Conditional Access, Defender for Identity</td><td class="pr ms2">SigninLogs, AADNonInteractiveUserSignInLogs, IdentityLogonEvents</td></tr><tr><td class="p">L4</td><td>Azure Firewall, NSGs, Windows Firewall, Defender for Endpoint</td><td class="pr ms2">DeviceNetworkEvents, AZFWNetworkRule, CommonSecurityLog</td></tr><tr><td class="p">L3</td><td>Azure DDoS Protection, Azure Firewall, Defender Threat Intelligence</td><td class="pr ms2">AZFWNetworkRule, VNet flow logs, SigninLogs (IP, ASN)</td></tr><tr><td class="p">L2</td><td>Defender device discovery, Defender for IoT, NPS (802.1X)</td><td class="pr ms2">DeviceInfo, DeviceNetworkInfo, SecurityEvent 6272 / 6273, Syslog</td></tr><tr><td class="p">L1</td><td>Defender device control, Intune, BitLocker</td><td class="pr ms2">DeviceEvents (UsbDriveMounted, PnpDeviceConnected), SecurityEvent 6416</td></tr></tbody></table></div>
+ <div class="tip"><strong>HOW IT FITS TOGETHER</strong>Defender XDR alerts and incidents flow into Sentinel through the Microsoft Defender XDR connector. The raw Device*, Email* and Identity* tables come too if you turn them on in that connector.</div>
+</section>
+
+<section class="blk grid2">
+ <div>
+  <h2>TCP/IP is what actually runs; OSI is how you reason</h2>
+  <p class="lead">Analysts, vendors and RFCs mix both. Map them in your head.</p>
+  <div class="mapwrap">
+   <div class="col"><div>7 Application</div><div>6 Presentation</div><div>5 Session</div><div>4 Transport</div><div>3 Network</div><div>2 Data Link</div><div>1 Physical</div></div>
+   <div class="col"><div class="tcp" style="flex:3">Application (HTTP, DNS, TLS, SMB)</div><div class="tcp">Transport (TCP, UDP)</div><div class="tcp">Internet (IP, ICMP)</div><div class="tcp" style="flex:2">Network Access / Link (Ethernet, Wi-Fi)</div></div>
+  </div>
+  <h3>Addressing — the three IDs you pivot on</h3>
+  <div class="tbl-wrap"><table><tbody><tr><th>Layer</th><th>Address</th><th>PDU</th><th>Example</th></tr>
+  <tr><td class="p">L4</td><td>Port</td><td>Segment / Datagram</td><td class="pr">51514 → 443</td></tr>
+  <tr><td class="p">L3</td><td>IP</td><td>Packet</td><td class="pr">10.20.4.15 → 203.0.113.10</td></tr>
+  <tr><td class="p">L2</td><td>MAC</td><td>Frame</td><td class="pr">00:1A:2B:3C:4D:5E</td></tr></tbody></table></div>
+  <p class="hint">MAC addresses change at every router hop. IPs stay end-to-end (unless NAT). Ports identify the process.</p>
+ </div>
+ <div>
+  <h2>TCP flags tell you what a scanner is doing</h2>
+  <p class="lead">Handshake: <span class="mono">SYN → SYN/ACK → ACK</span>. Close: <span class="mono">FIN/ACK</span>. Abort: <span class="mono">RST</span>.</p>
+  <div class="tbl-wrap"><table>
+   <tbody><tr><th>Scan</th><th>Sends</th><th>Open port</th><th>Closed port</th><th>What you see in logs</th></tr>
+   <tr><td class="p">-sS SYN</td><td>SYN</td><td>SYN/ACK, then attacker RST</td><td>RST</td><td>Many half-open (Zeek S0 / REJ), no sessions</td></tr>
+   <tr><td class="p">-sT Connect</td><td>Full handshake</td><td>Completes, closes</td><td>RST</td><td>Short completed connections, app logs</td></tr>
+   <tr><td class="p">-sF/-sN/-sX</td><td>FIN / none / FIN+PSH+URG</td><td>No reply</td><td>RST</td><td>Odd flag combos; IDS signatures fire</td></tr>
+   <tr><td class="p">-sU UDP</td><td>UDP probe</td><td>Reply or nothing</td><td>ICMP 3/3 unreachable</td><td>Bursts of ICMP port-unreachable</td></tr>
+   <tr><td class="p">-sA ACK</td><td>ACK</td><td colspan="2">RST = unfiltered, no reply = filtered</td><td>Firewall rule mapping</td></tr>
+  </tbody></table></div>
+  <h3>ICMP types worth memorizing</h3>
+  <div class="chips"><span class="chip">0 Echo reply</span><span class="chip">3 Destination unreachable (code 3 = port)</span><span class="chip">5 Redirect — MITM risk</span><span class="chip">8 Echo request</span><span class="chip">11 Time exceeded — traceroute</span></div>
+ </div>
+</section>
+
+<section class="blk">
+ <h2>Port cheat sheet: the ones that show up in incidents</h2>
+ <p class="lead">● marks ports that most often appear in lateral movement, ransomware and C2 cases. Ranges: 0–1023 well-known · 1024–49151 registered · 49152–65535 ephemeral.</p>
+ <input class="flt" id="pf" placeholder="Filter: 445, smb, L5, lateral…" aria-label="Filter ports">
+ <div class="tbl-wrap"><table id="pt"><thead><tr><th>Port</th><th>Proto</th><th>Service</th><th>Layer</th><th>Why it matters</th></tr></thead><tbody id="ptb"></tbody></table></div>
+</section>
+
+<section class="blk grid2">
+ <div>
+  <h2>Walk the stack on every alert</h2>
+  <p class="lead">A repeatable triage habit. Start where the alert fired, then move up and down.</p>
+  <ol class="walk">
+   <li><span>L7</span><div>What did the request or command actually do? Response code, size, process?<em class="ms">W3CIISLog · WAF log · EmailEvents</em></div></li>
+   <li><span>L6</span><div>Encrypted? Certificate, SNI, JA3/JA4, encoded payloads?<em class="ms">DeviceProcessEvents · AZFWIdpsSignature</em></div></li>
+   <li><span>L5</span><div>Which account, session or token? New IP, MFA claim, NTLM vs Kerberos?<em class="ms">SigninLogs · IdentityLogonEvents · SecurityEvent 4624</em></div></li>
+   <li><span>L4</span><div>Ports and flags. Handshake complete? Beacon timing? Bytes in vs out?<em class="ms">DeviceNetworkEvents · AZFWNetworkRule · CommonSecurityLog</em></div></li>
+   <li><span>L3</span><div>Source and destination IP. Internal, cloud, bogon, reputation, geo?<em class="ms">SigninLogs (IP, ASN) · AZFWNetworkRule · threat intelligence</em></div></li>
+   <li><span>L2</span><div>Which MAC / switch port / SSID? Known asset in CMDB?<em class="ms">DeviceNetworkInfo · DeviceInfo · switch Syslog</em></div></li>
+   <li><span>L1</span><div>Physical presence, new USB or HID device, badge logs?<em class="ms">DeviceEvents (UsbDriveMounted) · SecurityEvent 6416</em></div></li>
+  </ol>
+  <div class="tip"><strong>ATTEMPT IS NOT SUCCESS</strong>An IDS signature is evidence of an attempt (L4–L7 match), not of success. Success needs proof higher up: a server response, a process, a file write, a new account, or a callback. In Sentinel, open the incident's entities and check the raw tables, not just the alert.</div>
+ </div>
+ <div>
+  <h2>Test yourself: which layer?</h2>
+  <div class="score" id="score">Score 0 / 10</div>
+  <div class="quiz" id="quiz"></div>
+ </div>
+</section>
+
+<div class="foot">Built from general networking and security knowledge; no internal DXC document covered this topic. Microsoft table and column names follow the <a href="https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-schema-tables" target="_blank" rel="noopener">Defender XDR advanced hunting schema</a> and <a href="https://learn.microsoft.com/en-us/azure/sentinel/" target="_blank" rel="noopener">Microsoft Sentinel docs</a>; tables exist only when the matching product or connector is enabled. Verify technique IDs at <a href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&amp;CK</a> and port assignments at the <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml" target="_blank" rel="noopener">IANA port registry</a>. Layer placement of protocols like TLS and SMB is a convention, not a rule.</div>
+
+<script type="application/json" id="osi-data">[{"n": 7, "title": "Application", "pdu": "Data", "addr": "Hostnames, URLs, user accounts", "job": "Where users and software talk to the network.", "what": "Provides network services to applications: web, mail, DNS, file transfer, remote admin, authentication. Most incidents you close end here, because attackers want data and accounts.", "protocols": ["HTTP", "HTTPS", "DNS", "SMTP", "IMAP", "POP3", "FTP", "SSH", "Telnet", "RDP", "LDAP", "Kerberos", "SNMP", "DHCP", "NTP", "Syslog"], "ports": [["80", "TCP", "HTTP", "Cleartext web. Payloads visible to IDS/WAF"], ["443", "TCP/UDP", "HTTPS / QUIC", "Most C2 and exfil hides here"], ["53", "UDP/TCP", "DNS", "TCP 53 in volume = zone transfer or tunneling"], ["25 / 587 / 465", "TCP", "SMTP / Submission / SMTPS", "Workstation sending on 25 = likely spam bot"], ["143 / 993", "TCP", "IMAP / IMAPS", "Legacy auth can bypass MFA"], ["110 / 995", "TCP", "POP3 / POP3S", "Mail retrieval"], ["21 / 20", "TCP", "FTP control / data", "Cleartext credentials"], ["22", "TCP", "SSH / SFTP", "Brute force, port forwarding"], ["23", "TCP", "Telnet", "Cleartext. IoT botnet target"], ["3389", "TCP/UDP", "RDP", "Top ransomware entry when internet-exposed"], ["389 / 636", "TCP", "LDAP / LDAPS", "AD reconnaissance"], ["88", "TCP/UDP", "Kerberos", "Kerberoasting, golden tickets"], ["161 / 162", "UDP", "SNMP / traps", "Default 'public' community strings"], ["67 / 68", "UDP", "DHCP", "Rogue DHCP server"], ["123", "UDP", "NTP", "Amplification (monlist)"], ["514", "UDP", "Syslog", "Unauthenticated, spoofable"]], "devices": ["Azure Web Application Firewall (Front Door / Application Gateway)", "Defender for Office 365 (Safe Links, Safe Attachments)", "Defender for Cloud Apps", "Defender for Endpoint web and network protection", "Entra ID Conditional Access", "Defender for Cloud (App Service, APIs)"], "attacks": [{"t": "Remote code execution in public apps", "how": "Exploit a vulnerable internet-facing service.", "ex": "Log4Shell, CVE-2021-44228 (Dec 2021): ${jndi:ldap://\u2026} strings in User-Agent and other headers.", "m": "T1190"}, {"t": "SQL injection", "how": "Malicious SQL in parameters or form fields.", "ex": "MOVEit Transfer, CVE-2023-34362 (May 2023): Cl0p mass data theft.", "m": "T1190"}, {"t": "Cross-site scripting (XSS)", "how": "Script injected into a page runs in the victim's browser, often to steal sessions.", "ex": "Stored XSS in comment fields and support portals.", "m": "T1059.007"}, {"t": "Phishing", "how": "Malicious links or attachments delivered over SMTP.", "ex": "Still the most common initial-access vector in incident reports.", "m": "T1566"}, {"t": "Brute force / credential stuffing", "how": "Leaked or guessed passwords against VPN, OWA, RDP, SSH.", "ex": "Password spraying against Microsoft 365 tenants.", "m": "T1110"}, {"t": "DNS tunneling", "how": "Data or C2 encoded in subdomains and TXT records.", "ex": "Long random subdomains, high query volume to one domain.", "m": "T1071.004"}, {"t": "HTTP flood (L7 DDoS)", "how": "Valid-looking requests exhaust the application.", "ex": "HTTP/2 Rapid Reset, CVE-2023-44487 (Oct 2023): Google reported 398M requests/sec.", "m": "T1499.002"}], "logs": ["EmailEvents / UrlClickEvents", "AzureDiagnostics (ApplicationGatewayFirewallLog)", "W3CIISLog", "DnsEvents", "DeviceNetworkEvents (RemoteUrl)", "SigninLogs", "SecurityAlert"], "ask": ["Method, URI, user agent and response code in W3CIISLog or the WAF log?", "Did the server return 200 with an unusual body size after the payload?", "Was the email delivered, and did anyone click? Check EmailEvents and UrlClickEvents.", "Which process made the request, a browser or powershell.exe? Check InitiatingProcessFileName."], "tip": "An Azure WAF \"Blocked\" action means the attempt died at the edge. \"Matched\" or \"Detected\" means it reached the app: check W3CIISLog for the response code and size before you escalate.", "kql": [{"t": "Phishing links that users clicked and were allowed", "q": "UrlClickEvents\n| where Timestamp > ago(7d)\n| where ActionType == \"ClickAllowed\"\n| join kind=inner (EmailEvents | where ThreatTypes has \"Phish\") on NetworkMessageId\n| project Timestamp, AccountUpn, Url, Subject, SenderFromAddress"}, {"t": "Top WAF offenders and what the WAF did", "q": "AzureDiagnostics\n| where Category == \"ApplicationGatewayFirewallLog\"\n| where TimeGenerated > ago(1d)\n| summarize hits = count(), rules = make_set(ruleId_s) by clientIp_s, action_s\n| order by hits desc"}]}, {"n": 6, "title": "Presentation", "pdu": "Data", "addr": "Formats, encodings, certificates", "job": "Translates, encrypts and compresses data so both sides can read it.", "what": "Handles representation: character encoding, serialization, compression and encryption. For security work, TLS is the part that matters. Note: TLS is often placed between L4 and L7 \u2014 real protocols don't map perfectly to OSI.", "protocols": ["TLS / SSL", "ASCII / UTF-8", "Base64", "MIME", "JSON / XML serialization", "gzip", "JPEG / PNG / MPEG"], "ports": [["443", "TCP", "HTTPS", "TLS-wrapped HTTP"], ["465", "TCP", "SMTPS", "Implicit TLS mail"], ["636", "TCP", "LDAPS", "TLS-wrapped LDAP"], ["853", "TCP", "DNS over TLS", "Encrypted DNS can bypass DNS monitoring"], ["989 / 990", "TCP", "FTPS", "FTP over TLS"], ["993 / 995", "TCP", "IMAPS / POP3S", "TLS mail retrieval"], ["5986", "TCP", "WinRM HTTPS", "Encrypted remote PowerShell"], ["8443", "TCP", "Alt HTTPS", "Admin consoles, C2 listeners"]], "devices": ["Azure Firewall Premium (TLS inspection + IDPS)", "Defender for Endpoint network protection", "Attack surface reduction (ASR) rules", "Azure Key Vault / Managed HSM (certificates and keys)"], "attacks": [{"t": "SSL stripping", "how": "Man-in-the-middle downgrades HTTPS links to HTTP.", "ex": "Mitigated by HSTS.", "m": "T1557"}, {"t": "Protocol / cipher downgrade", "how": "Force weak SSL/TLS versions or export ciphers.", "ex": "POODLE (SSLv3, 2014), FREAK and Logjam (2015).", "m": "T1557"}, {"t": "TLS library flaws", "how": "Bugs in the crypto implementation.", "ex": "Heartbleed, CVE-2014-0160 (2014): OpenSSL leaked memory, including private keys.", "m": "T1190"}, {"t": "Encoding / obfuscation", "how": "Base64, XOR or Unicode tricks hide payloads from filters.", "ex": "powershell.exe -enc \u003cBase64> on endpoints.", "m": "T1027 / T1132"}, {"t": "Insecure deserialization", "how": "Crafted serialized objects trigger code execution.", "ex": "Java gadget chains (Apache Commons Collections).", "m": "T1190"}, {"t": "Encrypted C2", "how": "Malware hides command traffic inside TLS.", "ex": "Default Cobalt Strike certificates and JA3 fingerprints.", "m": "T1573"}], "logs": ["DeviceProcessEvents (encoded command lines)", "DeviceNetworkEvents", "AZFWIdpsSignature (Azure Firewall IDPS)", "SecurityAlert (Defender for Endpoint)"], "ask": ["TLS version and cipher? Below TLS 1.2 is a finding.", "Self-signed, newly issued or mismatched certificate?", "Did Azure Firewall IDPS or Defender for Endpoint alert on the same flow?", "Encoded command lines in DeviceProcessEvents at the same time?"], "tip": "Inside TLS you rarely see the payload. Pivot on metadata: DeviceNetworkEvents tells you which process opened the connection. powershell.exe talking to a rare domain on 443 matters more than the bytes.", "kql": [{"t": "Encoded PowerShell command lines", "q": "DeviceProcessEvents\n| where Timestamp > ago(7d)\n| where FileName in~ (\"powershell.exe\", \"pwsh.exe\")\n| where ProcessCommandLine matches regex @\"(?i)\\s-e(nc|ncodedcommand)?\\s\"\n| project Timestamp, DeviceName, AccountName, ProcessCommandLine, InitiatingProcessFileName"}, {"t": "Azure Firewall IDPS signature hits", "q": "AZFWIdpsSignature\n| where TimeGenerated > ago(1d)\n| summarize hits = count() by SignatureId, Description, Action, SourceIp\n| order by hits desc"}]}, {"n": 5, "title": "Session", "pdu": "Data", "addr": "Session IDs, tokens, tickets", "job": "Opens, maintains and closes conversations between hosts.", "what": "Manages dialog control and session state: authentication exchanges, checkpoints, reconnection. Today, session handling lives in cookies, tokens and protocols such as SMB, RPC and NTLM/Kerberos exchanges.", "protocols": ["NetBIOS", "MS-RPC", "SMB session setup", "NTLM / Kerberos exchanges", "SOCKS", "PPTP", "L2TP", "SIP"], "ports": [["135", "TCP", "MS-RPC endpoint mapper", "WMI / DCOM lateral movement"], ["137", "UDP", "NetBIOS Name Service", "Name poisoning (Responder)"], ["138", "UDP", "NetBIOS Datagram", "Legacy broadcasts"], ["139", "TCP", "NetBIOS Session", "Legacy SMB"], ["445", "TCP", "SMB", "Lateral movement, PsExec, ransomware spread"], ["1080", "TCP", "SOCKS", "Attacker proxy / tunnel"], ["1723", "TCP", "PPTP", "Weak legacy VPN"], ["1701", "UDP", "L2TP", "VPN tunneling"], ["5060 / 5061", "UDP/TCP", "SIP / SIP-TLS", "VoIP scanning, toll fraud"]], "devices": ["Entra ID Conditional Access (sign-in frequency, token protection)", "Entra ID Protection (risky users and sign-ins)", "Defender for Identity (on-premises AD)", "Defender for Cloud Apps (session control)", "Defender XDR automatic attack disruption"], "attacks": [{"t": "Cookie / token theft and replay", "how": "A stolen session cookie skips the password and MFA.", "ex": "AiTM phishing kits (Evilginx, EvilProxy). Microsoft reported 10,000+ organizations targeted in 2022.", "m": "T1539 / T1550.004"}, {"t": "Session hijacking", "how": "Take over an existing authenticated session.", "ex": "RDP session hijack with tscon on a compromised server.", "m": "T1563"}, {"t": "NTLM relay", "how": "Captured authentication is relayed to another server.", "ex": "PetitPotam (2021): coerced DC authentication relayed to AD CS.", "m": "T1557.001"}, {"t": "Pass-the-hash / pass-the-ticket", "how": "Reuse an NTLM hash or Kerberos ticket without the password.", "ex": "Mimikatz sekurlsa::pth and kerberos::ptt.", "m": "T1550.002 / .003"}, {"t": "Name poisoning", "how": "Answer LLMNR / NBT-NS broadcasts to capture hashes.", "ex": "Responder on an internal segment.", "m": "T1557.001"}, {"t": "Session fixation", "how": "Attacker sets a session ID the victim then authenticates with.", "ex": "Apps that don't rotate the session ID at login.", "m": "\u2014"}], "logs": ["SigninLogs / AADNonInteractiveUserSignInLogs", "AADUserRiskEvents", "IdentityLogonEvents (Defender for Identity)", "SecurityEvent 4624 / 4625 / 4648 / 4769 / 4776", "AuditLogs"], "ask": ["Same token or session from a new IP, ASN or country in SigninLogs?", "Does AuthenticationDetails say MFA was satisfied by a claim in the token?", "NTLM where Kerberos is expected (Protocol in IdentityLogonEvents)?", "Did Entra ID Protection raise a risk detection for this user?"], "tip": "Token replay beats MFA. A successful sign-in where MFA was \"satisfied by claim in the token\", from an unusual IP or ASN, is session theft until proven otherwise.", "kql": [{"t": "Same user signing in from more than one country within an hour", "q": "SigninLogs\n| where TimeGenerated > ago(1d) and ResultType == \"0\"\n| summarize countries = dcount(tostring(LocationDetails.countryOrRegion)), ips = make_set(IPAddress, 10)\n    by UserPrincipalName, bin(TimeGenerated, 1h)\n| where countries > 1"}, {"t": "One account using NTLM against many machines", "q": "IdentityLogonEvents\n| where Timestamp > ago(1d)\n| where Protocol == \"Ntlm\" and ActionType == \"LogonSuccess\"\n| summarize targets = dcount(DestinationDeviceName) by AccountName, DeviceName\n| where targets > 5"}]}, {"n": 4, "title": "Transport", "pdu": "Segment (TCP) / Datagram (UDP)", "addr": "Port numbers", "job": "End-to-end delivery between processes, identified by ports.", "what": "TCP gives reliable, ordered delivery with a 3-way handshake. UDP is fast and connectionless. Ports live here \u2014 and so do scanning and most volumetric DDoS.", "protocols": ["TCP (IP protocol 6)", "UDP (IP protocol 17)", "QUIC (over UDP)", "SCTP"], "ports": [["0\u20131023", "TCP/UDP", "Well-known", "System services, need admin to bind"], ["1024\u201349151", "TCP/UDP", "Registered", "Vendor applications"], ["49152\u201365535", "TCP/UDP", "Dynamic / ephemeral", "Client source ports"], ["4444", "TCP", "Metasploit default", "Default reverse-shell listener"], ["11211", "UDP", "memcached", "Amplification up to ~51,000x"], ["123", "UDP", "NTP", "monlist amplification ~556x"], ["1900", "UDP", "SSDP", "Reflection from consumer devices"], ["19", "UDP", "CHARGEN", "Legacy amplification"]], "devices": ["Azure Firewall (network rules)", "Network security groups (NSGs)", "Azure DDoS Protection", "Windows Firewall managed by Intune / Defender for Endpoint", "Defender for Endpoint (device isolation)"], "attacks": [{"t": "Port scanning", "how": "SYN, Connect, FIN, NULL, Xmas and UDP scans map open services.", "ex": "WannaCry (May 2017) scanned TCP 445 worldwide to spread.", "m": "T1046"}, {"t": "SYN flood", "how": "Half-open connections exhaust the server's backlog.", "ex": "Mitigated with SYN cookies and scrubbing.", "m": "T1499.001"}, {"t": "UDP reflection / amplification", "how": "Spoofed small requests to open servers; large replies hit the victim.", "ex": "GitHub memcached attack, 1.35 Tbps (Feb 2018).", "m": "T1498.002"}, {"t": "UDP flood", "how": "High-rate UDP to random ports saturates links and hosts.", "ex": "Mirai botnet floods (2016).", "m": "T1498.001"}, {"t": "TCP reset / sequence hijack", "how": "Forged RST or predicted sequence numbers break or take over connections.", "ex": "Classic Mitnick-style sequence prediction.", "m": "\u2014"}], "logs": ["DeviceNetworkEvents", "AZFWNetworkRule (Azure Firewall)", "VNet / NSG flow logs (Traffic Analytics)", "CommonSecurityLog (third-party firewall / IPS via CEF)", "SecurityEvent 5156 / 5157", "SecurityAlert"], "ask": ["One device to many hosts on 445 / 135 / 5985 in DeviceNetworkEvents?", "Many attempts with no success (ConnectionFailed)?", "Is the remote port expected for that device's role?", "Outbound to a rare port at fixed intervals (beaconing)?"], "tip": "Port \u2260 protocol. Check InitiatingProcessFileName in DeviceNetworkEvents: rundll32.exe or powershell.exe on 443 is not a browser.", "kql": [{"t": "One device reaching many hosts on lateral-movement ports", "q": "DeviceNetworkEvents\n| where Timestamp > ago(1d)\n| where RemotePort in (445, 135, 5985, 3389)\n| where ActionType in (\"ConnectionSuccess\", \"ConnectionAttempt\", \"ConnectionFailed\")\n| summarize targets = dcount(RemoteIP) by DeviceName, RemotePort, bin(Timestamp, 10m)\n| where targets > 20"}, {"t": "Frequent outbound connections to unusual ports (possible beaconing)", "q": "DeviceNetworkEvents\n| where Timestamp > ago(1d) and ActionType == \"ConnectionSuccess\"\n| where RemotePort !in (80, 443, 53)\n| summarize conns = count(), first = min(Timestamp), last = max(Timestamp)\n    by DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName\n| where conns > 50\n| order by conns desc"}]}, {"n": 3, "title": "Network", "pdu": "Packet", "addr": "IP addresses", "job": "Logical addressing and routing between networks.", "what": "Moves packets across networks using IP addresses. Routers choose paths; ICMP reports errors. Spoofing, routing abuse and network floods sit here.", "protocols": ["IPv4", "IPv6", "ICMP", "IPsec (ESP / AH)", "GRE", "OSPF", "EIGRP", "BGP (runs on TCP 179, controls L3 routing)"], "ports": [["Proto 1", "IP", "ICMP", "Ping, unreachable, TTL exceeded"], ["Proto 6 / 17", "IP", "TCP / UDP", "Carried inside IP"], ["Proto 47", "IP", "GRE", "Tunnels"], ["Proto 50 / 51", "IP", "ESP / AH", "IPsec"], ["Proto 89", "IP", "OSPF", "Interior routing"], ["500 / 4500", "UDP", "IKE / NAT-T", "IPsec VPN negotiation"], ["179", "TCP", "BGP", "Internet routing between ISPs"]], "devices": ["Azure DDoS Protection", "Azure Firewall and NSGs", "Azure VPN Gateway (IPsec)", "Defender for Cloud (network recommendations, just-in-time VM access)", "Microsoft Defender Threat Intelligence (IP reputation)"], "attacks": [{"t": "IP spoofing", "how": "Forged source IP to hide origin or reflect traffic.", "ex": "The foundation of every reflection DDoS.", "m": "\u2014"}, {"t": "ICMP flood / Smurf / Ping of Death", "how": "Overwhelm hosts with ICMP or malformed packets.", "ex": "Smurf: ping to broadcast address with victim as source.", "m": "T1498.001"}, {"t": "BGP hijacking", "how": "Announce someone else's IP prefixes.", "ex": "Pakistan Telecom took YouTube offline (Feb 2008). Route 53 hijack drained MyEtherWallet users (Apr 2018).", "m": "\u2014"}, {"t": "ICMP tunneling", "how": "Data or C2 hidden in ICMP echo payloads.", "ex": "Repeated echo packets with large, varying payloads.", "m": "T1095"}, {"t": "Fragmentation attacks", "how": "Overlapping fragments crash hosts or evade IDS.", "ex": "Teardrop.", "m": "\u2014"}, {"t": "Network discovery", "how": "Ping sweeps and traceroute map the network.", "ex": "nmap -sn across a /24.", "m": "T1018"}], "logs": ["AZFWNetworkRule", "VNet / NSG flow logs", "SigninLogs (IPAddress, AutonomousSystemNumber)", "ThreatIntelIndicators (Sentinel threat intelligence)", "AzureDiagnostics (DDoSProtectionNotifications)"], "ask": ["Internal, private or known-bad IP? Check Defender Threat Intelligence.", "Does the ASN in SigninLogs fit the user or service?", "Allowed or denied by Azure Firewall or the NSG?", "Is it a shared cloud range (Azure, AWS, Cloudflare)?"], "tip": "Don't block on IP alone for cloud ranges. One IP can serve thousands of tenants. Check the ASN in SigninLogs and the Defender Threat Intelligence profile first.", "kql": [{"t": "Successful sign-ins from IPs not seen in the last 30 days", "q": "let known = SigninLogs\n    | where TimeGenerated between (ago(30d) .. ago(1d))\n    | distinct IPAddress;\nSigninLogs\n| where TimeGenerated > ago(1d) and ResultType == \"0\"\n| where IPAddress !in (known)\n| summarize users = make_set(UserPrincipalName, 10) by IPAddress, AutonomousSystemNumber"}, {"t": "Most frequent external destinations allowed by Azure Firewall", "q": "AZFWNetworkRule\n| where TimeGenerated > ago(1d) and Action == \"Allow\"\n| where not(ipv4_is_private(DestinationIp))\n| summarize hits = count() by SourceIp, DestinationIp, DestinationPort\n| order by hits desc"}]}, {"n": 2, "title": "Data Link", "pdu": "Frame", "addr": "MAC addresses", "job": "Node-to-node delivery on the same local network.", "what": "Frames move between devices on a LAN segment. Switches learn MACs, ARP maps IP to MAC, VLANs separate segments. Once an attacker is on your LAN, L2 trust is easy to abuse.", "protocols": ["Ethernet (802.3)", "Wi-Fi MAC (802.11)", "ARP", "VLAN tagging (802.1Q)", "STP", "802.1X / EAPOL", "PPP", "LLDP / CDP"], "ports": [["0x0800", "EtherType", "IPv4", "Normal IPv4 frames"], ["0x86DD", "EtherType", "IPv6", "Often unmonitored"], ["0x0806", "EtherType", "ARP", "Spoofing target"], ["0x8100", "EtherType", "802.1Q tag", "VLAN hopping"], ["0x888E", "EtherType", "EAPOL (802.1X)", "Port authentication"], ["1812 / 1813", "UDP", "RADIUS", "802.1X backend auth / accounting"]], "devices": ["Defender for Endpoint device discovery (finds unmanaged devices)", "Defender for IoT (OT and IoT networks)", "Network Policy Server (802.1X / RADIUS)", "Intune Wi-Fi and certificate profiles", "Switch controls: DHCP Snooping, Dynamic ARP Inspection, Port Security"], "attacks": [{"t": "ARP spoofing / poisoning", "how": "Fake ARP replies route traffic through the attacker.", "ex": "Ettercap / Bettercap MITM on flat networks.", "m": "T1557.002"}, {"t": "MAC flooding", "how": "Fill the CAM table so the switch floods like a hub.", "ex": "macof.", "m": "\u2014"}, {"t": "VLAN hopping", "how": "Switch spoofing or double-tagging reaches other VLANs.", "ex": "Trunk negotiation (DTP) left enabled on access ports.", "m": "\u2014"}, {"t": "MAC spoofing", "how": "Clone an allowed MAC to bypass port security or NAC.", "ex": "Spoofing a printer's MAC on a NAC-exempt port.", "m": "\u2014"}, {"t": "Rogue DHCP / starvation", "how": "Exhaust the pool or hand out attacker gateway and DNS.", "ex": "Yersinia, rogue DHCP on a laptop.", "m": "T1557.003"}, {"t": "Wi-Fi attacks", "how": "Deauth floods, evil-twin APs, key reinstallation.", "ex": "KRACK against WPA2 (2017).", "m": "T1557"}], "logs": ["DeviceInfo (discovered vs onboarded devices)", "DeviceNetworkInfo (MAC, IP, adapters)", "SecurityEvent 6272 / 6273 (NPS access granted / denied)", "Syslog (switch logs)", "DHCP server logs"], "ask": ["Is the device onboarded to Defender, or only discovered?", "One IP on several MACs in DeviceNetworkInfo?", "New device on a port without 802.1X (NPS events 6272 / 6273)?", "Unexpected DHCP server on the segment?"], "tip": "Most L2 evidence lives on the switches, not in Defender. Send switch syslog to Sentinel, and use Defender device discovery to spot unknown devices on your subnets.", "kql": [{"t": "Devices Defender discovered that are not onboarded", "q": "DeviceInfo\n| where Timestamp > ago(7d)\n| summarize arg_max(Timestamp, *) by DeviceId\n| where OnboardingStatus != \"Onboarded\"\n| project Timestamp, DeviceName, DeviceType, OSPlatform, Vendor, OnboardingStatus"}, {"t": "IP addresses seen on more than one MAC (possible ARP spoofing)", "q": "DeviceNetworkInfo\n| where Timestamp > ago(1d)\n| mv-expand ip = parse_json(IPAddresses)\n| extend IP = tostring(ip.IPAddress)\n| summarize macs = dcount(MacAddress), devices = make_set(DeviceName, 5) by IP, bin(Timestamp, 1h)\n| where macs > 1"}]}, {"n": 1, "title": "Physical", "pdu": "Bits", "addr": "Signals, interfaces", "job": "Raw bits as electrical, light or radio signals.", "what": "Cables, connectors, fiber, radio and power. Physical access defeats most logical controls.", "protocols": ["1000BASE-T / 10GBASE-SR", "Copper Cat5e / Cat6", "Fiber (single-mode, multi-mode)", "802.11 radio (2.4 / 5 / 6 GHz)", "Bluetooth", "USB", "DSL"], "ports": [["RJ45", "Copper", "Ethernet jack", "Open floor / meeting-room ports"], ["SFP / SFP+", "Fiber/Copper", "Transceiver slot", "Uplinks, taps"], ["USB", "Bus", "Peripherals", "BadUSB, mass storage"], ["Console", "RJ45 / USB", "Device management", "Physical admin access to switches"], ["Radio", "2.4 / 5 / 6 GHz", "Wi-Fi / Bluetooth", "Reachable from the car park"]], "devices": ["Defender for Endpoint device control (USB and removable storage)", "Intune device restriction policies", "BitLocker (including removable drives)", "Defender for IoT", "Physical access control and badge systems"], "attacks": [{"t": "Rogue hardware", "how": "Implanted device on an open network port.", "ex": "Unauthorized Raspberry Pi on NASA JPL's network used to steal ~500 MB (2018).", "m": "T1200"}, {"t": "Malicious USB", "how": "USB drops, BadUSB, keystroke injection.", "ex": "Stuxnet spread by USB into air-gapped facilities (2010).", "m": "T1091"}, {"t": "Wiretapping / fiber tapping", "how": "Passive capture of signals.", "ex": "Network taps on unsecured cabling.", "m": "T1040"}, {"t": "Jamming", "how": "Radio interference against Wi-Fi or GPS.", "ex": "Wi-Fi jammers near camera systems.", "m": "\u2014"}, {"t": "Physical damage", "how": "Cutting cables or power.", "ex": "Red Sea subsea cable damage (Feb 2024); Baltic Sea cable damage (Nov 2024).", "m": "\u2014"}, {"t": "Tailgating / hardware keyloggers", "how": "Walk in behind staff, plant inline keyloggers.", "ex": "Keylogger between keyboard and PC.", "m": "\u2014"}], "logs": ["DeviceEvents (UsbDriveMounted, PnpDeviceConnected)", "SecurityEvent 6416 (new external device)", "DeviceInfo (newly discovered devices)", "Badge and CCTV systems (custom logs)"], "ask": ["USB storage or HID device in DeviceEvents just before the alert?", "Did Defender device control block or allow it?", "Who was physically present per badge logs?", "New unmanaged device on a normally unused port?"], "tip": "A new keyboard (HID) device followed within seconds by PowerShell is the classic keystroke-injection pattern. Defender device control can block it before it starts.", "kql": [{"t": "USB drives mounted in the last 7 days", "q": "DeviceEvents\n| where Timestamp > ago(7d)\n| where ActionType == \"UsbDriveMounted\"\n| extend d = parse_json(AdditionalFields)\n| project Timestamp, DeviceName, InitiatingProcessAccountName,\n    Manufacturer = tostring(d.Manufacturer), Product = tostring(d.ProductName)"}, {"t": "New keyboard followed by a shell within 2 minutes", "q": "DeviceEvents\n| where Timestamp > ago(7d) and ActionType == \"PnpDeviceConnected\"\n| extend cls = tostring(parse_json(AdditionalFields).ClassName)\n| where cls in (\"Keyboard\", \"HIDClass\")\n| project DeviceId, DeviceName, PlugTime = Timestamp\n| join kind=inner (\n    DeviceProcessEvents\n    | where FileName in~ (\"powershell.exe\", \"pwsh.exe\", \"cmd.exe\")\n    | project DeviceId, ProcTime = Timestamp, ProcessCommandLine\n  ) on DeviceId\n| where ProcTime between (PlugTime .. PlugTime + 2m)"}]}]</script>
+<script type="application/json" id="port-data">[["21", "TCP", "FTP", "L7", "Cleartext credentials, exfil", 0], ["22", "TCP", "SSH", "L7", "Brute force, tunneling", 1], ["23", "TCP", "Telnet", "L7", "Cleartext, IoT botnets", 1], ["25", "TCP", "SMTP", "L7", "Workstation on 25 = spam bot", 0], ["53", "UDP/TCP", "DNS", "L7", "Tunneling, DGA, zone transfer", 1], ["67/68", "UDP", "DHCP", "L7", "Rogue DHCP", 0], ["69", "UDP", "TFTP", "L7", "No auth, device configs", 0], ["80", "TCP", "HTTP", "L7", "Cleartext web", 0], ["88", "TCP/UDP", "Kerberos", "L7", "Kerberoasting, golden tickets", 1], ["110/995", "TCP", "POP3/S", "L7", "Mail retrieval", 0], ["123", "UDP", "NTP", "L7", "Amplification", 0], ["135", "TCP", "MS-RPC", "L5", "WMI/DCOM lateral movement", 1], ["137–139", "UDP/TCP", "NetBIOS", "L5", "NBT-NS poisoning", 0], ["143/993", "TCP", "IMAP/S", "L7", "Legacy auth bypasses MFA", 0], ["161/162", "UDP", "SNMP", "L7", "Default community strings", 0], ["389/636", "TCP", "LDAP/S", "L7", "AD recon (BloodHound)", 0], ["443", "TCP/UDP", "HTTPS/QUIC", "L7", "Most C2 hides here", 1], ["445", "TCP", "SMB", "L5–L7", "Lateral movement, ransomware", 1], ["514", "UDP", "Syslog", "L7", "Spoofable, cleartext", 0], ["1080", "TCP", "SOCKS", "L5", "Attacker proxy", 0], ["1433", "TCP", "MSSQL", "L7", "Brute force, xp_cmdshell", 0], ["1723", "TCP", "PPTP", "L5", "Weak legacy VPN", 0], ["2375", "TCP", "Docker API", "L7", "Unauth = container takeover", 1], ["3268", "TCP", "Global Catalog", "L7", "Forest-wide LDAP", 0], ["3306", "TCP", "MySQL", "L7", "Exposed DB brute force", 0], ["3389", "TCP/UDP", "RDP", "L7", "Top ransomware entry", 1], ["4444", "TCP", "Metasploit", "L4", "Default reverse shell", 1], ["5060/5061", "UDP/TCP", "SIP", "L5/L7", "VoIP fraud", 0], ["5432", "TCP", "PostgreSQL", "L7", "Exposed DB", 0], ["5900", "TCP", "VNC", "L7", "Weak / no passwords", 0], ["5985/5986", "TCP", "WinRM", "L7", "Evil-WinRM, PS remoting", 1], ["6379", "TCP", "Redis", "L7", "Often no auth", 0], ["8080/8443", "TCP", "Alt HTTP/S", "L7", "Admin panels, proxies", 0], ["9200", "TCP", "Elasticsearch", "L7", "Open indices leak data", 0], ["11211", "UDP/TCP", "memcached", "L7", "~51,000x amplification", 0], ["27017", "TCP", "MongoDB", "L7", "Open DBs, ransom notes", 0]]</script>
+<script type="application/json" id="quiz-data">[["ARP cache poisoning on a flat office LAN", 2, "ARP maps IP to MAC inside a LAN segment — Data Link."], ["SYN flood exhausting a web server's backlog", 4, "Abuses the TCP handshake — Transport."], ["SQL injection in a login form", 7, "Attacks application input — Application."], ["Stolen session cookie replayed to skip MFA", 5, "Abuses session state — Session."], ["BGP prefix hijack redirecting traffic", 3, "Manipulates routing between networks — Network."], ["Forcing a client down to SSLv3 (POODLE)", 6, "Attacks encryption negotiation — Presentation."], ["Rogue Raspberry Pi in a meeting-room port", 1, "Physical access to the medium — Physical."], ["Nmap Xmas scan (FIN, PSH, URG flags)", 4, "Abuses TCP flags — Transport."], ["VLAN double-tagging", 2, "Abuses 802.1Q frame tags — Data Link."], ["DNS tunneling via long random subdomains", 7, "Abuses the DNS application protocol — Application."]]</script>
+<script>
+(function(){
+ var LAY = JSON.parse(document.getElementById('osi-data').textContent);
+ var PRT = JSON.parse(document.getElementById('port-data').textContent);
+ var QZ  = JSON.parse(document.getElementById('quiz-data').textContent);
+ var byN = {}; LAY.forEach(function(l){ byN[l.n]=l; });
+ function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+
+ var W=250, D=150, T=16, gapBase=34, gapExp=62, gap=gapBase;
+ var rx=60, rz=-40, sel=7, flowN=0, exploded=false;
+ var scene=document.getElementById('scene'), stage=document.getElementById('stage');
+ scene.style.width=W+'px'; scene.style.height=D+'px'; scene.style.left=(-W/2)+'px'; scene.style.top=(-D/2)+'px';
+ var slabs={};
+ for (var n=1;n<=7;n++){
+  var l=byN[n], s=document.createElement('div');
+  s.className='slab'; s.dataset.n=n; s.style.width=W+'px'; s.style.height=D+'px';
+  s.innerHTML =
+   '<div class="face top" style="width:'+W+'px;height:'+D+'px;transform:translateZ('+T+'px)"><span class="tn">L'+n+'</span><span class="tt">'+esc(l.title)+'</span><span class="tp">'+esc(l.pdu)+'</span></div>'+
+   '<div class="face sd1" style="left:0;top:'+D+'px;width:'+W+'px;height:'+T+'px;transform-origin:top;transform:rotateX(90deg)"></div>'+
+   '<div class="face sd1" style="left:0;top:0;width:'+W+'px;height:'+T+'px;transform-origin:top;transform:rotateX(90deg)"></div>'+
+   '<div class="face sd2" style="left:0;top:0;width:'+T+'px;height:'+D+'px;transform-origin:left;transform:rotateY(-90deg)"></div>'+
+   '<div class="face sd2" style="left:'+W+'px;top:0;width:'+T+'px;height:'+D+'px;transform-origin:left;transform:rotateY(-90deg)"></div>';
+  scene.appendChild(s); slabs[n]=s;
+ }
+ function place(){
+  for (var n=1;n<=7;n++){
+   var lift=(n===sel?16:0);
+   slabs[n].style.transform='translateZ('+((n-1)*gap+lift)+'px)';
+   slabs[n].classList.toggle('sel', n===sel);
+   slabs[n].classList.toggle('flow', n===flowN);
+  }
+  scene.style.transform='rotateX('+rx+'deg) rotateZ('+rz+'deg)';
+  document.querySelectorAll('#rail button').forEach(function(b){ b.classList.toggle('on', +b.dataset.n===sel); });
+ }
+ var rail=document.getElementById('rail');
+ for (var k=7;k>=1;k--){ var b=document.createElement('button'); b.dataset.n=k; b.textContent='L'+k; b.title=byN[k].title; b.addEventListener('click',function(){ select(+this.dataset.n); }); rail.appendChild(b); }
+
+ var tab='overview';
+ var TABS=[['overview','Overview'],['attacks','Attacks'],['ports','Ports & protocols'],['devices','Microsoft controls'],['detect','Sentinel & Defender logs'],['kql','KQL hunting']];
+ var panel=document.getElementById('panel');
+ function chips(a){ return '<div class="chips">'+a.map(function(x){return '<span class="chip">'+esc(x)+'</span>';}).join('')+'</div>'; }
+ function body(l){
+  if (tab==='overview') return '<p>'+esc(l.what)+'</p><h3>Protocols / standards</h3>'+chips(l.protocols)+'<div class="tip"><strong>FROM THE FIELD</strong>'+esc(l.tip)+'</div>';
+  if (tab==='attacks') return l.attacks.map(function(a){ return '<div class="atk"><b>'+esc(a.t)+'<span class="mitre">'+esc(a.m)+'</span></b><div class="how">'+esc(a.how)+'</div><div class="ex"><span>Real world:</span> '+esc(a.ex)+'</div></div>'; }).join('');
+  if (tab==='ports') { var hdr = l.n===2 ? ['ID','Type','Name','Note'] : (l.n===1 ? ['Interface','Medium','Use','Risk'] : (l.n===3 ? ['Number','Type','Protocol','Note'] : ['Port','Proto','Service','Why it matters']));
+   return '<div class="tbl-wrap"><table><tr>'+hdr.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+l.ports.map(function(p){return '<tr><td class="p">'+esc(p[0])+'</td><td class="pr">'+esc(p[1])+'</td><td>'+esc(p[2])+'</td><td>'+esc(p[3])+'</td></tr>';}).join('')+'</table></div>'+
+   (l.n<=2?'<p class="hint">No TCP/UDP ports at this layer. '+(l.n===2?'Frames are identified by EtherType and MAC.':'Think physical interfaces and media.')+'</p>':''); }
+  if (tab==='devices') return '<h3 style="margin-top:0">Microsoft controls at this layer</h3><ul class="plain">'+l.devices.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>';
+  if (tab==='detect') return '<h3 style="margin-top:0">Sentinel and Defender tables that see this layer</h3>'+chips(l.logs)+'<h3>Triage questions</h3><ul class="plain">'+l.ask.map(function(d){return '<li>'+esc(d)+'</li>';}).join('')+'</ul>';
+  if (tab==='kql') return l.kql.map(function(k,i){ return '<div class="kq"><div class="kqh"><b>'+esc(k.t)+'</b><button class="cp" data-i="'+i+'">Copy</button></div><pre class="kql">'+esc(k.q)+'</pre></div>'; }).join('')+'<p class="hint">Device*, Email*, UrlClick* and Identity* tables need Defender XDR (or its Sentinel connector). AZFW* tables need Azure Firewall resource-specific logs. Test in your own workspace before relying on a query.</p>';
+  return '';
+ }
+ function render(){
+  var l=byN[sel];
+  panel.innerHTML='<div class="lnum">LAYER '+l.n+' · PDU: '+esc(l.pdu)+'</div><h2>'+esc(l.title)+'</h2><div class="job">'+esc(l.job)+'</div>'+
+   '<dl class="kv"><dt>Addressing</dt><dd>'+esc(l.addr)+'</dd><dt>Attacks listed</dt><dd>'+l.attacks.length+'</dd></dl>'+
+   '<div class="tabs" role="tablist">'+TABS.map(function(t){return '<button data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'">'+t[1]+'</button>';}).join('')+'</div>'+
+   '<div>'+body(l)+'</div>';
+  panel.querySelectorAll('.tabs button').forEach(function(b){ b.addEventListener('click',function(){ tab=this.dataset.t; render(); }); });
+  panel.querySelectorAll('.cp').forEach(function(b){ b.addEventListener('click',function(){ var q=l.kql[+this.dataset.i].q, btn=this;
+   function done(){ btn.textContent='Copied'; setTimeout(function(){ btn.textContent='Copy'; },1400); }
+   try{ navigator.clipboard.writeText(q).then(done,function(){ fallback(); }); }catch(e){ fallback(); }
+   function fallback(){ var t=document.createElement('textarea'); t.value=q; document.body.appendChild(t); t.select(); try{document.execCommand('copy');}catch(_){} document.body.removeChild(t); done(); }
+  }); });
+ }
+ function select(n){ sel=n; place(); render(); }
+
+ var down=null, moved=0, downSlab=null;
+ stage.addEventListener('pointerdown',function(e){ down={x:e.clientX,y:e.clientY,rx:rx,rz:rz}; moved=0; downSlab=e.target.closest?e.target.closest('.slab'):null; try{stage.setPointerCapture(e.pointerId);}catch(_){} });
+ stage.addEventListener('pointermove',function(e){ if(!down) return; var dx=e.clientX-down.x, dy=e.clientY-down.y; moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+  rz=down.rz+dx*0.4; rx=Math.max(15,Math.min(80,down.rx-dy*0.3)); place(); });
+ stage.addEventListener('pointerup',function(){ if(down && moved<5 && downSlab){ select(+downSlab.dataset.n); } down=null; });
+
+ document.getElementById('bExplode').addEventListener('click',function(){ exploded=!exploded; gap=exploded?gapExp:gapBase; this.classList.toggle('on',exploded); this.textContent=exploded?'Collapse layers':'Explode layers'; place(); });
+ document.getElementById('bReset').addEventListener('click',function(){ rx=60; rz=-40; place(); });
+
+ var encBar=document.getElementById('encBar'), encLog=document.getElementById('encLog'), encBits=document.getElementById('encBits');
+ var STEPS=[
+  {n:7,log:'L7 Application — browser builds: GET /login HTTP/1.1, Host: portal.example.com',bar:[['d','GET /login · Host · Cookie']]},
+  {n:6,log:'L6 Presentation — TLS 1.3 encrypts the request. IDS now sees ciphertext, not the URI.',bar:[['d','TLS ciphertext 🔒'.replace('🔒','(encrypted)')]]},
+  {n:5,log:'L5 Session — session state rides along: TLS session + cookie / token. Steal this, skip MFA.',bar:[['d','TLS ciphertext (session: cookie / token)']]},
+  {n:4,log:'L4 Transport — TCP header added: src port 51514 → dst port 443, seq/ack, flags.',bar:[['h','TCP 51514→443'],['d','TLS ciphertext']]},
+  {n:3,log:'L3 Network — IP header added: 10.20.4.15 → 203.0.113.10, TTL 128, proto 6.',bar:[['h','IP 10.20.4.15→203.0.113.10'],['h','TCP 51514→443'],['d','TLS ciphertext']]},
+  {n:2,log:'L2 Data Link — Ethernet header (src MAC → gateway MAC) and FCS trailer added.',bar:[['h','ETH 00:1A:2B:3C:4D:5E→gw'],['h','IP'],['h','TCP'],['d','TLS ciphertext'],['t','FCS']]},
+  {n:1,log:'L1 Physical — frame sent as bits on copper, fiber or radio. Receiver reverses all of this, 1→7.',bar:[['h','ETH'],['h','IP'],['h','TCP'],['d','TLS ciphertext'],['t','FCS']],bits:true}
+ ];
+ var timer=null;
+ function drawStep(st){
+  encLog.textContent=st.log;
+  encBar.innerHTML=st.bar.map(function(b){return '<div class="seg '+b[0]+'">'+esc(b[1])+'</div>';}).join('');
+  if(st.bits){ var s=''; for(var i=0;i<160;i++){ s+=(Math.random()>.5?'1':'0'); if(i%8===7) s+=' '; } encBits.textContent=s; } else encBits.textContent='';
+  flowN=st.n; place();
+ }
+ document.getElementById('bSend').addEventListener('click',function(){
+  if(timer) clearInterval(timer); var i=0; drawStep(STEPS[0]);
+  timer=setInterval(function(){ i++; if(i>=STEPS.length){ clearInterval(timer); timer=null; setTimeout(function(){ flowN=0; place(); },1400); return; } drawStep(STEPS[i]); },1500);
+ });
+
+ var ptb=document.getElementById('ptb');
+ function drawPorts(f){ f=(f||'').toLowerCase();
+  ptb.innerHTML=PRT.filter(function(p){ return !f || p.slice(0,5).join(' ').toLowerCase().indexOf(f)>=0; })
+   .map(function(p){ return '<tr class="'+(p[5]?'hot':'')+'"><td class="p">'+esc(p[0])+'</td><td class="pr">'+esc(p[1])+'</td><td>'+esc(p[2])+'</td><td class="pr">'+esc(p[3])+'</td><td>'+esc(p[4])+'</td></tr>'; }).join('');
+ }
+ drawPorts(''); document.getElementById('pf').addEventListener('input',function(){ drawPorts(this.value); });
+
+ var quiz=document.getElementById('quiz'), scoreEl=document.getElementById('score'), score=0, done=0;
+ QZ.forEach(function(q,qi){
+  var d=document.createElement('div'); d.className='qi';
+  var opts=''; for(var k=1;k<=7;k++) opts+='<button data-k="'+k+'">L'+k+'</button>';
+  d.innerHTML='<div class="q">'+(qi+1)+'. '+esc(q[0])+'</div><div class="opts">'+opts+'</div><div class="why"></div>';
+  var answered=false;
+  d.querySelectorAll('.opts button').forEach(function(b){ b.addEventListener('click',function(){
+   if(answered) return; answered=true; done++; var k=+this.dataset.k;
+   if(k===q[1]){ this.classList.add('right'); score++; } else { this.classList.add('wrong'); d.querySelector('[data-k="'+q[1]+'"]').classList.add('right'); }
+   d.querySelector('.why').textContent=q[2]; scoreEl.textContent='Score '+score+' / '+QZ.length+(done===QZ.length?' — done':'');
+  }); });
+  quiz.appendChild(d);
+ });
+
+ place(); render();
+})();
+</script>
+</body></html>
